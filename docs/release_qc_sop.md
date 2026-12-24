@@ -87,6 +87,6 @@ overall_pass = false
 
 ## 8. References
 
-- Companion short paper: *"Structural sign inconsistency in a population-scale in-sample LD matrix: a genome-wide audit and remediation framework"* (Draft v12).
+- Companion short paper: *"Structural sign inconsistency in a population-scale in-sample LD matrix: a genome-wide audit and remediation framework"* (Draft v18; EJHG Article format conversion 2026-12-25).
 - Chen et al., *Nat Commun* 2021;12:7117 (DENTIST); Zou et al., *PLoS Genet* 2022;18:e1010299 (SuSiE-rRSS); Zhang et al., *Genome Biol* 2023;24:76 (GBC allele-check); Bercovich, Zabad & Gravel, *bioRxiv* 2025.09.16.676478.
 - Disclosure case: [`FINNGEN/ld_server#13`](https://github.com/FINNGEN/ld_server/issues/13).
