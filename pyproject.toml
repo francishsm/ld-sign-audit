@@ -26,6 +26,8 @@ dev = ["pytest>=7"]
 ld-sign-audit = "ld_sign_audit.core:main"
 
 [project.urls]
+Repository = "https://github.com/francishsm/ld-sign-audit"
+Issues = "https://github.com/francishsm/ld-sign-audit/issues"
 "Defect disclosure case (FINNGEN/ld_server#13)" = "https://github.com/FINNGEN/ld_server/issues/13"
 
 [tool.setuptools.packages.find]
