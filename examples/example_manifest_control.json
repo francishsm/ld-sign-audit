@@ -1,0 +1,75 @@
+{
+  "schema": "ld_sign_audit_qc_manifest/v1",
+  "tool": "ld_sign_audit",
+  "version": "1.1.0",
+  "label": "synthetic PSD control",
+  "inputs": {
+    "generator": "psd_correlation(N=300,K=12,seed=7)"
+  },
+  "n_variants": 300,
+  "thr": 0.4,
+  "n_restarts": 20,
+  "seed": 0,
+  "thresholds": {
+    "axis1_corr_abs_r_ge": 0.99,
+    "axis1_median_abs_delta_le": 0.01,
+    "axis2_flip_pct_le": 1.0,
+    "axis2_residual_flip_pct_le": 0.1,
+    "axis3_neg_mass_density_le": 0.001,
+    "axis3_min_eig_ge": -0.1,
+    "min_restarts": 20
+  },
+  "axis1_magnitude": {
+    "corr_abs_r": 1.0,
+    "median_abs_delta": 0.0,
+    "pass_corr_ge_0_99": true,
+    "pass_med_delta_le_0_01": true,
+    "reference": "unsigned_or_signed"
+  },
+  "axis2_sign": {
+    "flip_pct": 0.0,
+    "residual_flip_pct": 0.0,
+    "n_s_negative": 0,
+    "recall_pct": 100.0,
+    "precision_pct": 100.0,
+    "pass_flip_le_1pct": true,
+    "pass_residual_le_0_1pct": true,
+    "reference_must_be_signed": true
+  },
+  "axis3_psd": {
+    "candidate": {
+      "min_eig": -0.0,
+      "n_neg": 0,
+      "neg_mass_density": 0.0,
+      "sum_neg": 0.0,
+      "converged": true,
+      "pass_density_le_0_001": true,
+      "pass_min_eig_ge_minus_0_1": true
+    },
+    "sign_corrected_candidate": {
+      "min_eig": -0.0,
+      "n_neg": 0,
+      "neg_mass_density": 0.0,
+      "sum_neg": 0.0,
+      "converged": true,
+      "pass_density_le_0_001": true,
+      "pass_min_eig_ge_minus_0_1": true
+    },
+    "reference": {
+      "min_eig": -0.0,
+      "n_neg": 0,
+      "neg_mass_density": 0.0,
+      "sum_neg": 0.0,
+      "converged": true,
+      "pass_density_le_0_001": true,
+      "pass_min_eig_ge_minus_0_1": true
+    }
+  },
+  "gate": {
+    "pre_release_axis1_and_axis3": true,
+    "post_release_axis2": true,
+    "min_restarts_met": true,
+    "overall_pass": true,
+    "remediation": "PASS \u2014 no sign-layer or PSD remediation required."
+  }
+}

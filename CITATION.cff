@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+title: ld_sign_audit — release-grade QC and sign-layer remediation for population-scale LD matrices
+version: 1.1.0
+date-released: "2026-12-24"
+authors:
+  - name: francishsm
+license: MIT
+message: >-
+  If you use this software, please also cite the companion methods short paper
+  and the disclosure case FINNGEN/ld_server#13.
+related-identifiers:
+  - type: url
+    value: https://github.com/FINNGEN/ld_server/issues/13
+    description: Real-world defect disclosure case motivating this tool
