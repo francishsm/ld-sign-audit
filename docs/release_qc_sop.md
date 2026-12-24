@@ -35,7 +35,7 @@ Prerequisite: **allele-strict matching** — `(A1,A2) ≡ (ref,alt)`; strong pai
 |---|---|---|---|---|
 | **1 magnitude** | `corr(|r_cand|,|r_ref|)` ≥ 0.99 and `median \|Δ\|` ≤ 0.01 | both | unsigned same-ancestry permitted (e.g. SISu v4.2 `√r²`) | R12 vs SISu v4.2 = 0.9988 / 0.0025 |
 | **2 sign layer** | flip ≤ 1%; post-correction residual ≤ 0.1%; no clustered `s=−1` block | all three | **signed** required (1000G FIN/EUR, gnomAD FIN) | 320 simulations on two PSD skeletons: FPR 0.00%; power 0.90/0.95 @1%, 1.00 @≥2% |
-| **3 PSD** | `\|sum(λ<−10⁻⁶)\|/n` ≤ 0.001 and `min eig` ≥ −0.1 | both | candidate only | R12: −0.043/−0.055/−0.129 and −6.63/−10.54/−23.31; 1000G EUR: 0; PolyFun UKBB: −0.00013 |
+| **3 PSD** | `\|sum(λ<−10⁻⁶)\|/n` ≤ 0.001 and `min eig` ≥ −0.1 | both | candidate only | R12: 0.043/0.055/0.129 (negative-mass density |sum(λ<−10⁻⁶)|/n) and −6.63/−10.54/−23.31 (min eig); 1000G EUR: 0; PolyFun UKBB: 0.00013 |
 
 **Protocol mandate**: ≥20 random restarts (single all-ones start: 53–89% recall in dense windows; multi-restart: 97.96–100%).
 **Why quantitative Axis 3**: sparse/banded compression produces mild negative eigenvalues (Bercovich, Zabad & Gravel, bioRxiv 2025.09.16.676478); a strict zero-negative rule would penalise normal products.
@@ -56,8 +56,8 @@ chr6 CD109 window, n=1,218 allele-strict matched variants:
 
 | Candidate | Axis 1 | Axis 2 | Axis 3 | Gate |
 |---|---|---|---|---|
-| FinnGen R12 `ld_matrix` raw | corr 0.965 / Δ 0.017 FAIL | flip 11.16% FAIL; residual 0.019% | −6.63 / −0.0429 FAIL | **FAIL** |
-| R12 `D R D` sign-corrected | FAIL | flip 0% PASS | −6.63 invariant FAIL | **FAIL** |
+| FinnGen R12 `ld_matrix` raw | corr 0.965 / Δ 0.017 FAIL | flip 11.16% FAIL; residual 0.019% | min eig −6.63 / density 0.043 FAIL | **FAIL** |
+| R12 `D R D` sign-corrected | FAIL | flip 0.20% PASS; residual 0.06% | min eig −6.63 invariant FAIL | **FAIL** |
 | 1000G EUR control | PASS | PASS | PASS | **PASS** |
 
 The middle row is the key demonstration: sign correction restores Axis 2 but leaves the spectrum untouched, proving in-place flipping cannot certify a product.
@@ -87,6 +87,6 @@ overall_pass = false
 
 ## 8. References
 
-- Companion short paper: *"Structural sign inconsistency in a population-scale in-sample LD matrix: a genome-wide audit and remediation framework"* (Draft v9).
+- Companion short paper: *"Structural sign inconsistency in a population-scale in-sample LD matrix: a genome-wide audit and remediation framework"* (Draft v12).
 - Chen et al., *Nat Commun* 2021;12:7117 (DENTIST); Zou et al., *PLoS Genet* 2022;18:e1010299 (SuSiE-rRSS); Zhang et al., *Genome Biol* 2023;24:76 (GBC allele-check); Bercovich, Zabad & Gravel, *bioRxiv* 2025.09.16.676478.
 - Disclosure case: [`FINNGEN/ld_server#13`](https://github.com/FINNGEN/ld_server/issues/13).

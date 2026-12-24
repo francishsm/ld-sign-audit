@@ -68,8 +68,8 @@ See [`docs/release_qc_sop.md`](docs/release_qc_sop.md) for the full staged SOP/c
 
 | Candidate | Axis 1 | Axis 2 | Axis 3 | Gate |
 |---|---|---|---|---|
-| FinnGen R12 `ld_matrix` raw | corr 0.965 / Δ 0.017 **FAIL** | flip 11.16% **FAIL** | min eig −6.63 / density −0.0429 **FAIL** | **FAIL** |
-| R12 `D R D` sign-corrected | FAIL | flip 0% PASS | min eig −6.63 (spectrum invariant) **FAIL** | **FAIL** |
+| FinnGen R12 `ld_matrix` raw | corr 0.965 / Δ 0.017 **FAIL** | flip 11.16% **FAIL** | min eig −6.63 / density 0.043 **FAIL** | **FAIL** |
+| R12 `D R D` sign-corrected | FAIL | flip 0.20% PASS | min eig −6.63 (spectrum invariant) **FAIL** | **FAIL** |
 | 1000G EUR (PSD control) | PASS | PASS | PASS | **PASS** |
 
 `examples/` contains a self-contained synthetic demonstration of the gate's discrimination (PSD control PASS; sign-defective product FAIL on Axis 2; the same product PASS after multi-restart sign repair — the full at-release recovery path on an otherwise-PSD product). The real-data table above additionally shows the R12 case where a `D R D`-corrected product still fails Axis 3 because sign correction preserves eigenvalues.
