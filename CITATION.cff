@@ -1,14 +1,19 @@
 cff-version: 1.2.0
 title: ld_sign_audit — release-grade QC and sign-layer remediation for population-scale LD matrices
 version: 1.1.0
-date-released: "2026-12-24"
+date-released: "2026-12-25"
 authors:
-  - name: francishsm
+  - family-names: He
+    given-names: Songming
+    orcid: "https://orcid.org/0009-0000-0104-4433"
+    affiliation: Renmin Hospital of Wuhan University
 license: MIT
+doi: 10.5281/zenodo.25625559
 repository-code: "https://github.com/francishsm/ld-sign-audit"
 message: >-
   If you use this software, please also cite the companion methods short paper
-  and the disclosure case FINNGEN/ld_server#13.
+  and the disclosure case FINNGEN/ld_server#13. The DOI above is the Zenodo
+  concept DOI and resolves to the latest archived release.
 related-identifiers:
   - type: url
     value: https://github.com/FINNGEN/ld_server/issues/13

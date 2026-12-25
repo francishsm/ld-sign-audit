@@ -83,7 +83,7 @@ pytest tests/ -q
 
 ## Citation
 
-If you use this tool or the acceptance framework, please cite the companion methods short paper (draft: *"Structural sign inconsistency in a population-scale in-sample LD matrix: a genome-wide audit and remediation framework"*) and the disclosure case [`FINNGEN/ld_server#13`](https://github.com/FINNGEN/ld_server/issues/13). A `CITATION.cff` is included.
+If you use this tool or the acceptance framework, please cite the companion methods short paper (draft: *"Structural sign inconsistency in a population-scale in-sample LD matrix: a genome-wide audit and remediation framework"*), the archived release [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25625559.svg)](https://doi.org/10.5281/zenodo.25625559), and the disclosure case [`FINNGEN/ld_server#13`](https://github.com/FINNGEN/ld_server/issues/13). A `CITATION.cff` is included.
 
 ## Status & scope
 
