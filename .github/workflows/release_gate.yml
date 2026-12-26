@@ -1,0 +1,103 @@
+# Reusable workflow: run the ld_sign_audit Axis 1-3 release gate on a candidate
+# LD matrix before publishing. Call from a biobank's LD-release pipeline with:
+#
+#   jobs:
+#     ld_qc:
+#       uses: francishsm/ld-sign-audit/.github/workflows/release_gate.yml@v1.1.0
+#       with:
+#         candidate: path/to/candidate_ld.npy
+#         reference_signed: path/to/signed_reference_ld.npy
+#         label: "R13 in-sample LD, chr6"
+#
+# The job FAILS if the gate returns overall_pass=false, so a sign-defective or
+# non-PSD LD product cannot be released silently. Artifacts retain the versioned
+# JSON manifest and Markdown report for auditability.
+name: LD release QC gate
+
+on:
+  workflow_call:
+    inputs:
+      candidate:
+        description: "Path to candidate LD matrix (.npy/.npz), allele-strict matched to reference"
+        required: true
+        type: string
+      reference_signed:
+        description: "Path to a SIGNED same-ancestry reference LD matrix (.npy/.npz)"
+        required: true
+        type: string
+      candidate_key:
+        description: "Array key if candidate is a multi-array .npz"
+        required: false
+        default: ""
+        type: string
+      reference_key:
+        description: "Array key if reference is a multi-array .npz"
+        required: false
+        default: ""
+        type: string
+      label:
+        description: "Candidate label recorded in the QC manifest"
+        required: false
+        default: "LD release candidate"
+        type: string
+      thr:
+        description: "Strong-pair threshold in both matrices"
+        required: false
+        default: 0.4
+        type: number
+      n_restarts:
+        description: "Spectral restarts (must be >= 20)"
+        required: false
+        default: 20
+        type: number
+    outputs:
+      overall_pass:
+        description: "true if Axis 1-3 gate passed"
+        value: ${{ jobs.gate.outputs.overall_pass }}
+
+jobs:
+  gate:
+    runs-on: ubuntu-24.04
+    outputs:
+      overall_pass: ${{ steps.run.outputs.overall_pass }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install ld_sign_audit
+        run: |
+          python -m pip install --upgrade pip
+          pip install "ld-sign-audit==1.1.0"
+      - name: Run Axis 1-3 release gate
+        id: run
+        run: |
+          set -euo pipefail
+          CAND_KEY="${{ inputs.candidate_key }}"
+          REF_KEY="${{ inputs.reference_key }}"
+          EXTRA=()
+          [ -n "$CAND_KEY" ] && EXTRA+=(--cand-key "$CAND_KEY")
+          [ -n "$REF_KEY" ] && EXTRA+=(--ref-key "$REF_KEY")
+          ld-sign-audit \
+            --cand "${{ inputs.candidate }}" \
+            --ref-signed "${{ inputs.reference_signed }}" \
+            --label "${{ inputs.label }}" \
+            --thr "${{ inputs.thr }}" \
+            --n-restarts "${{ inputs.n_restarts }}" \
+            --out qc_manifest.json --report qc_report.md \
+            "${EXTRA[@]}"
+          PASS="$(python -c 'import json;print(str(json.load(open("qc_manifest.json"))["gate"]["overall_pass"]).lower())')"
+          echo "overall_pass=$PASS" >> "$GITHUB_OUTPUT"
+          if [ "$PASS" != "true" ]; then
+            echo "::error::LD release gate FAILED; see qc_report.md for remediation."
+            cat qc_report.md
+            exit 1
+          fi
+      - name: Archive QC manifest and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ld-release-qc-${{ github.run_id }}
+          path: |
+            qc_manifest.json
+            qc_report.md

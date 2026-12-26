@@ -74,6 +74,14 @@ See [`docs/release_qc_sop.md`](docs/release_qc_sop.md) for the full staged SOP/c
 
 `examples/` contains a self-contained synthetic demonstration of the gate's discrimination (PSD control PASS; sign-defective product FAIL on Axis 2; the same product PASS after multi-restart sign repair — the full at-release recovery path on an otherwise-PSD product). The real-data table above additionally shows the R12 case where a `D R D`-corrected product still fails Axis 3 because sign correction preserves eigenvalues.
 
+## CI integration
+
+To make the Axis 1–3 gate a blocking pre-publication check in an LD release
+pipeline, see [`docs/ci_integration.md`](docs/ci_integration.md) and the reusable
+GitHub Actions workflow [`.github/workflows/release_gate.yml`](.github/workflows/release_gate.yml),
+which fails the job when `overall_pass=false` and archives the versioned QC
+manifest and report.
+
 ## Testing
 
 ```bash
